@@ -55,7 +55,7 @@ So what's the flow of network traffic?
 3) The Deco router gets the ARP response and forwards the wake-on-LAN packet
    to the Synology's IP address.
 4) The NIC on the Synology sees the magic packet and wakes the system.
-   The NIC doesn't care whether IP or TDP or UDP (or what port) is used.
+   The NIC doesn't care whether IP or TCP or UDP (or what port) is used.
 
 When I first wrote arpproxy I had it respond with the MAC address of the
 Synology NAS (this needed to be specified in the source code along with
@@ -78,7 +78,7 @@ so I suggest keeping it more unique and harder to guess), and the port you've se
 up for forwarding.
 
 The main risk is if you send a wake-on-LAN packet from an unsecured wifi network (e.g., a
-hotel or cafe), then someone could listen for the traffic you're sending
+hotel or cafe), then someone could listen for the wake-on-LAN frame you're sending
 and learn the MAC address of the Synology NAS and send their own wake
 packets.  If you don't do wakes from a wifi network (e.g., just send
 from the cellular network), then the risk should be minimal (depends on
