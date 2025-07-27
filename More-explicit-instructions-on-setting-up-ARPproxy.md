@@ -37,23 +37,34 @@ This page spells out the steps to set up remote Wake-on-LAN (WOL) for a Synology
    installed.
 5) SSH to the Raspberry Pi and install ARPproxy.  The basic steps after SSHing in to the
    Rasberry Pi.
-   - Create a new directory for the source code (e.g., "mkdir arpproxy").
-   - Download the source code for ARPproxy (e.g., "https://github.com/mattdelco/arpproxy/archive/refs/tags/1.0.tar.gz").
-   - Extract the source code for ARPproxy (e.g., "tar -xzvf 1.0.tar.gz").
-   - Change to the directory where the source code was extracted (e.g., "cd arpproxy-1.0")
-   - Modify the file "arpproxy.c" with the IP address of your Synology NAS. You can use whatever text
+   - Create a new directory for the source code (e.g., "`mkdir arpproxy`").
+   - Download the source code for ARPproxy (e.g., "`wget https://github.com/mattdelco/arpproxy/archive/refs/tags/1.0.tar.gz`").
+   - Extract the source code for ARPproxy (e.g., "`tar -xzvf 1.0.tar.gz`").
+   - Change to the directory where the source code was extracted (e.g., "`cd arpproxy-1.0`")
+   - Modify the file "`arpproxy.c`" with the IP address of your Synology NAS. You can use whatever text
      editor you're familiar with. If you're not familiar with emacs or vi then I suggest running
-     "pico arpproxy.c", scroll down to the section that has "{{192, 168, 100, 5} /* 192.168.100.5 */}," and
-     modify this to match the IP address of your NAS.  You can add more lines like this if you want to be
+     "`pico arpproxy.c`", scroll down to the section that has
+       
+       > `// List of machines to proxy ARP`<br>
+       > `// NOTE: MODIFY THE FOLLOWING TO MATCH THE IP ADDRESS OF`<br>
+       > `// YOUR SYNOLOGY NAS.`<br>
+       > `IpTarget targets[] = {`<br>
+       > `  {{192, 168, 100, 10} /* 192.168.100.10 */},`<br>
+       > `};`<br>
+
+     and modify the line "`{{192, 168, 100, 5} /* 192.168.100.5 */},`"
+     to match the IP address of your NAS.  You can add more lines like this if you want to be
      able to wake multiple devices.  If using pico you'd then press Ctrl-X to exit (and save the changes).
-   - Compile ARPproxy, (e.g., "make arpproxy").  Ideally all that will be displayed is
-     "gcc -O2 -ggdb -Werror -Wall arpproxy.c recvstate.c parsenl.c -o arpproxy".  If other errors appear then
+   - Compile ARPproxy, (e.g., "`make arpproxy`").  Ideally all that will be displayed is
+     "`gcc -O2 -ggdb -Werror -Wall arpproxy.c recvstate.c parsenl.c -o arpproxy`".  If other errors appear then
      it's either because you need to install gcc, or because a typo was introduced when arpproxy.c was modified.
-   - Install ARPproxy (e.g., "make install").  To verify whether things are working you can run "tail -F /tmp/arpproxy.txt" and should
+   - Install ARPproxy (e.g., "`make install`").  To verify whether things are working you can run "`tail -F /tmp/arpproxy.txt`" and should
      see something like:
-       Starting at time 1753381482
-       Using interface: wlan0 (time is 1753381482)
-       Updated router from 0.0.0.0 to 192.168.100.1 at 1753381482
+
+       > `Starting at time 1753381482`<br>
+       > `Using interface: wlan0 (time is 1753381482)`<br>
+       > `Updated router from 0.0.0.0 to 192.168.100.1 at 1753381482`<br>
+
      You can press Ctrl-C to exit but I'd suggest waiting so you can see monitor what's logged when you try a test wake in the later steps.
 6) Set up an app for sending a WoL packet.  An example for an iPhone is "Mocha WOL". For this you'd tap on "Add another server", then "New...".
    - For "IP Address" use the name set up in step #3 (e.g., "XXX.tplinkdns.com").
