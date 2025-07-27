@@ -74,6 +74,11 @@ This page spells out the steps to set up remote Wake-on-LAN (WOL) for a Synology
 7) Send a test wake.  To make the test worthwhile you'll need to be on a different network (e.g., temporarily turn off wifi on your phone
    so it uses the cellular network. For the "Mocha WOL" you'd go back to the first menu and choose "Wake Up", then the entry you created in 
    step #6, then tap the "Wake Up" text at the bottom.  Ideally you only need to tap once but two or three attempts might be needed.  You
-   should see some kind of information logged in /tmp/arpproxy.txt on the Raspberry Pi.
+   should see some kind of information logged in /tmp/arpproxy.txt on the Raspberry Pi, e.g.:
+
+       Request for 192.168.100.10 only seen 1 time(s) in 10 seconds so far (time is 1753641264)
+       Request for 192.168.100.10 only seen 2 time(s) in 10 seconds so far (time is 1753641265)
+       Request for 192.168.100.10 seen 3 time(s) in 10 seconds so sending reply (time is 1753641266)
+       Successfully sent arp reply for 192.168.100.10 to 192.168.100.1 at 1753641266
 
 To uninstall ARPproxy you can follow most of the steps for install and then run "make uninstall".
