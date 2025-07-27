@@ -1,8 +1,11 @@
 This page describes the background behind ARPproxy, which is a service you can run
 on a Raspberry PI (or probably any Linux machine) to allow a Synology NAS to be
-remotely started on the Internet via Wake-on-LAN (WoL).  There's a few challenges
-for getting this to work with certain routers like TP-Link's Deco line (e.g., the 
-TP-Link Deco XE75 Pro).
+remotely started on the Internet via Wake-on-LAN (WoL).
+
+To get to the details on how to set things up [look here](https://github.com/mattdelco/arpproxy/wiki/More-explicit-instructions-on-setting-up-ARPproxy).
+
+There's a few challenges for getting this to work with certain routers like TP-Link's
+Deco line (e.g., the TP-Link Deco XE75 Pro).
 
 * The TP-Link doesn't keep a static ARP entry for devices that have been set
   up as the target for port forwarding (even if you set up the device's MAC
@@ -89,3 +92,5 @@ packets.  If you don't do wakes from a wifi network (e.g., just send
 from the cellular network), then the risk should be minimal (depends on
 your paranoia that the NSA is monitoring all traffic in core Internet
 routers and captures your traffic there).
+
+To get to the details on how to set things up [look here](https://github.com/mattdelco/arpproxy/wiki/More-explicit-instructions-on-setting-up-ARPproxy).
