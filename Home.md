@@ -2,7 +2,7 @@ This page describes the background behind ARPproxy, which is a service you can r
 on a Raspberry PI (or probably any Linux machine) to allow a Synology NAS to be
 remotely started on the Internet via Wake-on-LAN (WoL).
 
-To get to the details on how to set things up [look here](https://github.com/mattdelco/arpproxy/wiki/More-explicit-instructions-on-setting-up-ARPproxy).
+To get to the details on how to set things up [look here](https://github.com/mattdelco/arpproxy/wiki/More-explicit-instructions-on-setting-up-ARPproxy).  The rest of this page mostly describes the problem/challenge and how this particular solution works.
 
 There's a few challenges for getting this to work with certain routers like TP-Link's
 Deco line (e.g., the TP-Link Deco XE75 Pro).
